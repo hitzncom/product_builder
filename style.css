@@ -1,16 +1,44 @@
+:root {
+    --bg: #f6f7fb;
+    --text: #1d232a;
+    --card: #ffffff;
+    --muted: #e6e9f0;
+    --accent: #2f7d32;
+    --accent-hover: #27682a;
+    --shadow: rgba(19, 23, 30, 0.12);
+}
+
+html[data-theme="dark"] {
+    --bg: #0f1116;
+    --text: #eef1f6;
+    --card: #1a1f29;
+    --muted: #2a3242;
+    --accent: #4caf50;
+    --accent-hover: #45a049;
+    --shadow: rgba(0, 0, 0, 0.45);
+}
+
 body {
-    background: #111;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .container {
     text-align: center;
+    padding: 1.5rem 2rem;
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 20px 40px var(--shadow);
+    min-width: min(560px, 92vw);
+    position: relative;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 h1 {
@@ -18,36 +46,72 @@ h1 {
     margin-bottom: 2rem;
 }
 
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+#theme-toggle {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--muted);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background: var(--muted);
+}
+
 .lotto-numbers {
     display: flex;
     justify-content: center;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .number {
-    background: #333;
+    background: var(--muted);
     border-radius: 50%;
-    width: 60px;
-    height: 60px;
+    width: 62px;
+    height: 62px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 2rem;
-    margin: 0 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 18px var(--shadow);
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 #generate-btn {
-    background: #4CAF50;
+    background: var(--accent);
     color: white;
     padding: 1rem 2rem;
     border: none;
     border-radius: 5px;
     font-size: 1.2rem;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: background 0.3s ease, transform 0.2s ease;
 }
 
 #generate-btn:hover {
-    background: #45a049;
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .number {
+        width: 54px;
+        height: 54px;
+        font-size: 1.6rem;
+    }
 }
