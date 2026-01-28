@@ -60,11 +60,50 @@ h1 {
     border-radius: 999px;
     font-size: 0.9rem;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     transition: border 0.3s ease, color 0.3s ease, background 0.3s ease;
 }
 
 #theme-toggle:hover {
     background: var(--muted);
+}
+
+.theme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+
+.theme-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-moon {
+    display: none;
+    fill: currentColor;
+    stroke: none;
+}
+
+html[data-theme="dark"] .icon-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .icon-moon {
+    display: inline;
+}
+
+.theme-label {
+    line-height: 1;
 }
 
 .lotto-numbers {
